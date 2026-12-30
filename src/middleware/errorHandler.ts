@@ -9,6 +9,7 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
   if (err instanceof HttpError) {
     return res.status(err.statusCode).json({
       error: err.message,
+      ...(err.field && { field: err.field }),
       ...(isDev && { stack: err.stack, cause: err.cause }),
     });
   }

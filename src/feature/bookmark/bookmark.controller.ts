@@ -1,6 +1,11 @@
 import { RequestHandler } from "express";
 import * as bookmarkService from "./bookmark.service";
 import { BadRequestError, NotFoundError, ConflictError } from "../../error";
+import { DatabaseError } from "pg";
+
+const constraintFields: Record<string, string> = {
+  bookmarks_url_key: "URL",
+};
 
 export const getBookmarks: RequestHandler = async (_req, res, next) => {
   try {
@@ -54,6 +59,14 @@ export const addBookmark: RequestHandler = async (req, res, next) => {
     }
     res.status(201).end();
   } catch (err) {
+    if (err instanceof DatabaseError && err.code === "23505") {
+      return next(
+        new ConflictError("URL already exist", {
+          field: constraintFields[err.constraint ?? ""],
+          cause: err,
+        }),
+      );
+    }
     next(err);
   }
 };

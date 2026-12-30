@@ -36,13 +36,13 @@ export const createBookmark = async (title: string, url: string) => {
   try {
     await client.query("BEGIN");
     const res = await client.query(
-      `INSERT INTO bookmarks (title, url) VALUES ($1, $2)`,
+      `INSERT INTO bookmarks (title, url) VALUES ($1, $2) RETURNING *`,
       [title, url],
     );
     await client.query("COMMIT");
     return res.rows[0];
   } catch (err) {
-    await pool.query("ROLLBACK");
+    await client.query("ROLLBACK");
     throw err;
   } finally {
     client.release();
