@@ -14,8 +14,8 @@ app.use("/health", (_req, res) => {
   });
 });
 
-app.use("/bookmark", bookmarkRoute);
-app.use("/tag", tagRoute);
+app.use("/api/v1/bookmark", bookmarkRoute);
+app.use("/api/v1/tag", tagRoute);
 app.use(errorHandler);
 
 export default app;

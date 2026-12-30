@@ -37,3 +37,12 @@ export const findTagByName = async (name: String) => {
     throw error;
   }
 };
+
+export const findAllTag = async () => {
+  try {
+    const res = await pool.query(`SELECT * FROM tags`);
+    return res.rows ?? null;
+  } catch (error) {
+    throw error;
+  }
+};

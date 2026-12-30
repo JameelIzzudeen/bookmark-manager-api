@@ -30,6 +30,15 @@ export const deleteTag: RequestHandler = async (req, res, next) => {
   }
 };
 
+export const getTags: RequestHandler = async (req, res, next) => {
+  try {
+    const response = await tagService.findAllTag();
+    res.status(200).json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const getTagByName: RequestHandler = async (req, res, next) => {
   try {
     const name = String(req.query.name);

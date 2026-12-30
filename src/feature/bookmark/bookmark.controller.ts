@@ -4,7 +4,7 @@ import { BadRequestError, NotFoundError, ConflictError } from "../../error";
 
 export const getBookmarks: RequestHandler = async (_req, res, next) => {
   try {
-    const response = await bookmarkService.findAllBookmarks();
+    const response = await bookmarkService.findAllBookmarksWithTags();
     if (!response) {
       throw new NotFoundError("No Data Found");
     }
