@@ -83,3 +83,19 @@ export const deleteBookmark = async (bookmark_id: Number) => {
     throw error;
   }
 };
+
+export const updateBookmark = async (
+  bookmark_id: Number,
+  title: string,
+  url: string,
+) => {
+  try {
+    const res = await pool.query(
+      `UPDATE bookmarks SET title=$2, url=$3 WHERE id=$1 RETURNING *`,
+      [bookmark_id, title, url],
+    );
+    return res.rows[0];
+  } catch (error) {
+    throw error;
+  }
+};

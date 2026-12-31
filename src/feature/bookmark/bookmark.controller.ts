@@ -106,3 +106,21 @@ export const deleteBookmark: RequestHandler = async (req, res, next) => {
     next(error);
   }
 };
+
+export const updateBookmark: RequestHandler = async (req, res, next) => {
+  try {
+    const bookmark_id = Number(req.params.bookmarkId);
+    const { title, url } = req.body;
+    const response = await bookmarkService.updateBookmark(
+      bookmark_id,
+      title,
+      url,
+    );
+    if (!response) {
+      throw new NotFoundError("Bookmark not found");
+    }
+    return res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+};

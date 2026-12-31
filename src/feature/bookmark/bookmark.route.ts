@@ -15,6 +15,8 @@ router.post("/", bookmarkController.addBookmark);
 
 router.put("/:bookmarkId/:tagId", bookmarkController.addTagToBookmark);
 
+router.patch("/:bookmarkId", bookmarkController.updateBookmark);
+
 router.delete("/:bookmarkId/:tagId", bookmarkController.removeTagFromBookmark);
 router.delete("/:bookmarkId", bookmarkController.deleteBookmark);
 
